@@ -72,7 +72,11 @@ def get_print_dialog_stylesheet() -> str:
     QPushButton#printBtn:hover, QPushButton#printBtn:focus {{
         background-color: {t['PRIMARY_FILL_HOVER']};
     }}
-    QPushButton#printBtn:disabled {{
+    QPushButton#printBtn[both="true"] {{ background-color: {t['BOTH_SIDES']}; }}
+    QPushButton#printBtn[both="true"]:hover, QPushButton#printBtn[both="true"]:focus {{
+        background-color: {t['BOTH_SIDES_HOVER']};
+    }}
+    QPushButton#printBtn:disabled, QPushButton#printBtn[both="true"]:disabled {{
         background-color: {t['BORDER_COLOR']};
         color: {t['TEXT_MUTED']};
     }}

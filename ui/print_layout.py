@@ -294,7 +294,7 @@ class PrintLayoutMixin:
         # because until then it means nothing.
         self.btn_one_side = Segment("One side")
         self.btn_one_side.setChecked(True)
-        self.btn_both_sides = Segment("Both sides")
+        self.btn_both_sides = Segment("Both sides", fill="BOTH_SIDES")
         sides = SegmentRow(self.btn_one_side, self.btn_both_sides)
         self.sides_group = sides.group
         self._row(s_layout, "Sides", (sides, 1))
@@ -616,7 +616,7 @@ class PrintLayoutMixin:
 
         self.btn_cancel = QPushButton("Cancel")
         self.btn_cancel.setFixedSize(100, 42)
-        self.btn_print = QPushButton("Print")
+        self.btn_print = QPushButton()        # _name_print_button says what
         self.btn_print.setObjectName("printBtn")
         self.btn_print.setIcon(make_icon("print", "#FFFFFF", 19))
         self.btn_print.setIconSize(QSize(19, 19))

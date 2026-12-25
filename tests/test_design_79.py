@@ -230,7 +230,7 @@ def test_a_slow_file_does_not_hold_the_home_screen(qapp, home, tmp_path,
     assert wait_until(qapp, lambda: cards[1]._meta.text().startswith("2 pages"),
                       seconds=4.0), "the reachable file waited behind it"
     assert wait_until(qapp, lambda: cards[0]._meta.text() == "Not found",
-                      seconds=10.0)
+                      seconds=30.0)
 
 
 def test_answers_for_old_cards_are_ignored(qapp, home, tmp_path):

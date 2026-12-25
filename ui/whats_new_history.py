@@ -14,6 +14,12 @@ Design & development: Jaafer Sabah
 NEW, BETTER, FIXED = "new", "better", "fixed"
 
 RELEASES = [
+    ("9.8", "2026-12-25", "Both sides cannot be missed", [
+        (BETTER, "Both sides has a color of its own",
+         "In the print window, Both sides turns solid teal when chosen, and so does the Print button."),
+        (BETTER, "The Print button says what it will do",
+         "It reads Print one side or Print both sides, and is always in view."),
+    ]),
     ("9.7", "2026-12-25", "Page numbers, blank pages, and updates by a button", [
         (NEW, "The program updates itself",
          "Check for Updates is in the sidebar and turns purple when a new version is out. One press downloads it, installs it and opens the program again."),

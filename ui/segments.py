@@ -23,8 +23,11 @@ class Segment(QRadioButton):
 
     PADDING = 9
 
-    def __init__(self, text, parent=None):
+    def __init__(self, text, parent=None, fill=None):
+        """`fill` names a theme colour the part is filled with when chosen,
+        for the one answer that must not be missed."""
         super().__init__(text, parent)
+        self._fill = fill
         self.setSizePolicy(QSizePolicy.Policy.Expanding,
                            QSizePolicy.Policy.Fixed)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -82,10 +85,14 @@ class Segment(QRadioButton):
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         box = QRectF(self.rect()).adjusted(0.75, 0.75, -0.75, -0.75)
         if self.isChecked():
-            painter.setPen(QPen(QColor(t["PRIMARY_COLOR"]), 1.5))
-            painter.setBrush(QColor(t["PRIMARY_LIGHT"]))
+            line, inside, colour = (
+                (t[self._fill], t[self._fill], "#FFFFFF") if self._fill
+                else (t["PRIMARY_COLOR"], t["PRIMARY_LIGHT"], t["PRIMARY_COLOR"]))
+            painter.setPen(QPen(QColor(line), 1.5))
+            painter.setBrush(QColor(inside))
             painter.drawRoundedRect(box, 6, 6)
-            colour = t["PRIMARY_COLOR"] if self.isEnabled() else t["TEXT_MUTED"]
+            if not self.isEnabled():
+                colour = t["TEXT_MUTED"]
         else:
             if self.underMouse() and self.isEnabled():
                 painter.setPen(Qt.PenStyle.NoPen)

@@ -50,6 +50,10 @@ LIGHT_THEME = {
     "WARNING": "#F59E0B",
     "WARNING_TEXT": "#92400E",
     "WARNING_LIGHT": "#FEF3C7",
+    # Printing on both sides, and nothing else: no other control wears it.
+    # White words on it are 5.4:1.
+    "BOTH_SIDES": "#0F766E",
+    "BOTH_SIDES_HOVER": "#115E59",
     "INFO": "#2563EB",
     "INFO_LIGHT": "#DBEAFE",
 
@@ -93,6 +97,10 @@ DARK_THEME = {
     "WARNING": "#FBBF24",
     "WARNING_TEXT": "#FBBF24",
     "WARNING_LIGHT": "#3A2E10",
+    # Printing on both sides, and nothing else: no other control wears it.
+    # White words on it are 5.4:1.
+    "BOTH_SIDES": "#0F766E",
+    "BOTH_SIDES_HOVER": "#115E59",
     "INFO": "#60A5FA",
     "INFO_LIGHT": "#16273F",
 

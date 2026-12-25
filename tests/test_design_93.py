@@ -65,6 +65,38 @@ def test_every_segment_has_room_for_its_words(qapp, dialog):
             assert part.width() >= part.sizeHint().width(), part.text()
 
 
+def fill_of(widget, x=12):
+    """The colour a control is filled with, beside its words."""
+    return widget.grab().toImage().pixelColor(x, widget.height() // 2).name()
+
+
+def test_both_sides_cannot_be_mistaken_for_one(qapp, dialog):
+    """It looked like every other answer, and jobs went out the wrong way."""
+    from ui.theme import get_current_theme
+    teal = get_current_theme()["BOTH_SIDES"].lower()
+    dialog.btn_one_side.click()
+    settle(qapp)
+    assert dialog.btn_print.text() == "Print one side"
+    assert teal not in (fill_of(dialog.btn_print), fill_of(dialog.btn_one_side),
+                        fill_of(dialog.btn_both_sides))
+    dialog.btn_both_sides.click()
+    settle(qapp)
+    assert dialog.btn_print.text() == "Print both sides"
+    assert fill_of(dialog.btn_print) == fill_of(dialog.btn_both_sides) == teal
+
+
+def test_the_print_button_follows_sides_set_elsewhere(qapp, dialog):
+    """By Printer Settings, remembered settings and Reset, not by a click."""
+    dialog.combo_duplex.setCurrentIndex(2)
+    assert dialog.btn_print.text() == "Print both sides"
+    dialog._reset_controls_to_defaults()
+    assert dialog.btn_print.text() == "Print one side"
+    dialog.btn_both_sides.click()
+    dialog._begin_printing()
+    dialog._end_printing()
+    assert dialog.btn_print.text() == "Print both sides"
+
+
 def test_black_and_white_can_be_switched_off_again(qapp, dialog):
     """A chosen button in an exclusive group ignores setChecked(False), and
     that is how remembered settings and Reset put the color back."""

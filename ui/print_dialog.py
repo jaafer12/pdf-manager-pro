@@ -665,6 +665,7 @@ class PrintDialog(PrintDriverMixin, PrintLayoutMixin, PrintPreviewMixin,
         """Say what the choice means, and only ask what still needs asking."""
         both = self.wants_both_sides()
         self.sides_extra.setVisible(both)
+        self._name_print_button()
         # Two sides, half the paper: the sentence beside Print says so.
         self._update_job_summary()
         self._show_sheet_number()
@@ -680,6 +681,19 @@ class PrintDialog(PrintDriverMixin, PrintLayoutMixin, PrintPreviewMixin,
         else:
             self.lbl_sides_hint.setText(turn)
         self.note_manual_duplex.setVisible(not self._printer_can_duplex)
+
+    def _name_print_button(self):
+        """The button says one side or both, and is teal for both: it is the
+        last thing looked at before the paper moves, and is always in view."""
+        if self._printing:
+            return
+        both = self.wants_both_sides()
+        button = self.btn_print
+        button.setText("Print both sides" if both else "Print one side")
+        if bool(button.property("both")) != both:
+            button.setProperty("both", both)
+            button.style().unpolish(button)
+            button.style().polish(button)
 
     def _check_duplex_support(self):
         """Ask the chosen printer whether it can turn the paper over."""
@@ -1139,7 +1153,7 @@ class PrintDialog(PrintDriverMixin, PrintLayoutMixin, PrintPreviewMixin,
             return
         self._printing = False
         self.btn_cancel.setEnabled(True)
-        self.btn_print.setText("Print")
+        self._name_print_button()
         self._sync_print_button()
         from PyQt6.QtWidgets import QApplication
         QApplication.restoreOverrideCursor()
