@@ -1,0 +1,13 @@
+# Built output: made again from the source by PyInstaller and Inno Setup.
+build/
+dist/
+Output/
+
+# Python's and pytest's own caches.
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Copies left behind by editing scripts.
+*.keep
+*.bak

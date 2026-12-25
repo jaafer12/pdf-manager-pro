@@ -1,0 +1,3 @@
+# Store every file exactly as it is on disk: no line-ending conversion.
+# Small PDFs look like text to git, and converting them would corrupt them.
+* -text

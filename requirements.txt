@@ -1,0 +1,28 @@
+# PDF Manager Pro -- the exact versions the program is built and tested with.
+#
+#   python -m pip install -r requirements.txt
+#
+# Pinned on purpose. PyMuPDF 2.0 is out, and the handling of password-protected
+# files (core/locked.py) depends on how 1.26 behaves when saving with the lock
+# kept; move a version only together with a full run of the tests.
+#
+# Python 3.13, Windows.
+
+PyQt6==6.10.1
+PyQt6-Qt6==6.10.1
+PyQt6_sip==13.10.3
+PyMuPDF==1.26.7
+pillow==12.3.0
+img2pdf==0.6.3
+pikepdf==10.1.0
+lxml==6.0.2
+
+# Building the program and its installer
+pyinstaller==6.17.0
+pyinstaller-hooks-contrib==2025.10
+altgraph==0.17.4
+pefile==2023.2.7
+pywin32==311
+
+# Tests
+pytest==9.0.2
